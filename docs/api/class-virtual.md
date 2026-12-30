@@ -189,7 +189,7 @@ Does not require the Virtual Screen Reader to have been started.
 ```ts
 import { virtual } from "@guidepup/virtual-screen-reader";
 
-test("example snapshot test", async () => {
+test("example snapshot test", () => {
   expect(
     virtual.ariaSnapshot({ container: document.body }),
   ).toMatchInlineSnapshot(`...`);

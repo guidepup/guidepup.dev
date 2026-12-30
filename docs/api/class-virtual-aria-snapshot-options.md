@@ -23,7 +23,7 @@ To instead use the Virtual Screen Reader to snapshot a particular element (with 
 import { virtual } from "@guidepup/virtual-screen-reader";
 import { screen } from "@testing-library/dom";
 
-test("example test", async () => {
+test("example snapshot test", async () => {
   const container = screen.getByRole("navigation");
 
   expect(virtual.ariaSnapshot({ container })).toMatchInlineSnapshot(`...`);
