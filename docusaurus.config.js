@@ -68,16 +68,21 @@ const accessibleDarkTheme = {
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: "Guidepup",
-  tagline: "Screen reader automation library for testing",
-  url: "https://www.guidepup.dev",
   baseUrl: "/",
-  trailingSlash: false,
-  onBrokenLinks: "throw",
-  onBrokenMarkdownLinks: "warn",
   favicon: "/img/favicon.ico",
+  onBrokenLinks: "throw",
   organizationName: "guidepup",
   projectName: "guidepup.dev",
+  tagline: "Screen reader automation library for testing",
+  title: "Guidepup",
+  trailingSlash: false,
+  url: "https://www.guidepup.dev",
+
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: "warn",
+    },
+  },
 
   plugins: [
     [

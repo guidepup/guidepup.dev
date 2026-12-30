@@ -165,8 +165,9 @@ const sidebars = {
           type: "category",
           label: "Classes",
           items: [
-            { type: "doc", id: "api/class-virtual-commands" },
             { type: "doc", id: "api/class-virtual" },
+            { type: "doc", id: "api/class-virtual-aria-snapshot-options" },
+            { type: "doc", id: "api/class-virtual-commands" },
             { type: "doc", id: "api/class-virtual-start-options" },
           ],
         },

@@ -77,6 +77,7 @@ describe("Screen Reader Tests", () => {
 - [virtual.activeNode](./class-virtual#virtual-active-node)
 - [virtual.commands](./class-virtual#virtual-commands)
 - [virtual.act()](./class-virtual#virtual-act)
+- [virtual.ariaSnapshot([options])](./class-virtual#virtual-aria-snapshot)
 - [virtual.clearItemTextLog()](./class-virtual#virtual-clear-item-text-log)
 - [virtual.clearSpokenPhraseLog()](./class-virtual#virtual-clear-spoken-phrase-log)
 - [virtual.click()](./class-virtual#virtual-click)
@@ -87,9 +88,15 @@ describe("Screen Reader Tests", () => {
 - [virtual.itemTextLog()](./class-virtual#virtual-item-text-log)
 - [virtual.lastSpokenPhrase()](./class-virtual#virtual-last-spoken-phrase)
 - [virtual.next()](./class-virtual#virtual-next)
+- [virtual.nextHeading()](./class-virtual#virtual-next-heading)
+- [virtual.nextLandmark()](./class-virtual#virtual-next-landmark)
+- [virtual.nextLink()](./class-virtual#virtual-next-link)
 - [virtual.perform(command[, options])](./class-virtual#virtual-perform)
 - [virtual.press(key)](./class-virtual#virtual-press)
 - [virtual.previous()](./class-virtual#virtual-previous)
+- [virtual.previousHeading()](./class-virtual#virtual-previous-heading)
+- [virtual.previousLandmark()](./class-virtual#virtual-previous-landmark)
+- [virtual.previousLink()](./class-virtual#virtual-previous-link)
 - [virtual.spokenPhraseLog()](./class-virtual#virtual-spoken-phrase-log)
 - [virtual.start([options])](./class-virtual#virtual-start)
 - [virtual.stop()](./class-virtual#virtual-stop)
@@ -172,6 +179,59 @@ test("example test", async () => {
 ```
 
 **Returns:** [Promise]&#60;[void]&#62;
+
+## virtual.ariaSnapshot([options]) {#virtual-aria-snapshot}
+
+Returns a YAML aria snapshot for the provided DOM subtree.
+
+Does not require the Virtual Screen Reader to have been started.
+
+```ts
+import { virtual } from "@guidepup/virtual-screen-reader";
+
+test("example snapshot test", async () => {
+  expect(
+    virtual.ariaSnapshot({ container: document.body }),
+  ).toMatchInlineSnapshot(`...`);
+});
+```
+
+Each accessible element in the provided tree is represented as a nested YAML node:
+
+```yaml
+- role "name" "value" "description" [attribute=value]
+```
+
+- **role**: ARIA role of the element.
+- **"name"**: Accessible name of the element.
+- **"value"**: Accessible value of the element.
+- **"description"**: Accessible description of the element.
+- **[attribute=value]**: Attributes in square brackets represent specific ARIA properties and states, such as checked, disabled, expanded, invalid, level, pressed, required, or selected. Falsy values are omitted, truthy values are returned without the value as `[attribute]`.
+
+For example:
+
+```yaml
+- document:
+    - navigation:
+        - text "Nav Text"
+    - heading "Section Heading 1" [level=1]
+    - paragraph:
+        - text "Section Text"
+    - article:
+        - heading "Article Header Heading 1" [level=1]
+        - paragraph:
+            - text "Article Header Text"
+        - paragraph:
+            - text "Article Text"
+    - contentinfo:
+        - text "Footer"
+```
+
+**Parameters:**
+
+- **Optional:** `options` [AriaSnapshotOptions] Aria snapshot options.
+
+**Returns:** [string]
 
 ## virtual.clearItemTextLog() {#virtual-clear-item-text-log}
 
@@ -410,9 +470,68 @@ test("example test", async () => {
 });
 ```
 
-**Parameters:**
+**Returns:** [Promise]&#60;[void]&#62;
 
-- **Optional:** `options` [CommandOptions] Additional options.
+## virtual.nextHeading() {#virtual-next-heading}
+
+Move the Virtual cursor to the next heading.
+
+```ts
+import { virtual } from "@guidepup/virtual-screen-reader";
+
+test("example test", async () => {
+  // Start the Virtual Screen Reader.
+  await virtual.start({ container: document.body });
+
+  // Move to the next heading.
+  await virtual.nextHeading();
+
+  // Stop the Virtual Screen Reader.
+  await virtual.stop();
+});
+```
+
+**Returns:** [Promise]&#60;[void]&#62;
+
+## virtual.nextLandmark() {#virtual-next-landmark}
+
+Move the Virtual cursor to the next landmark.
+
+```ts
+import { virtual } from "@guidepup/virtual-screen-reader";
+
+test("example test", async () => {
+  // Start the Virtual Screen Reader.
+  await virtual.start({ container: document.body });
+
+  // Move to the next landmark.
+  await virtual.nextLandmark();
+
+  // Stop the Virtual Screen Reader.
+  await virtual.stop();
+});
+```
+
+**Returns:** [Promise]&#60;[void]&#62;
+
+## virtual.nextLink() {#virtual-next-link}
+
+Move the Virtual cursor to the next link.
+
+```ts
+import { virtual } from "@guidepup/virtual-screen-reader";
+
+test("example test", async () => {
+  // Start the Virtual Screen Reader.
+  await virtual.start({ container: document.body });
+
+  // Move to the next link.
+  await virtual.nextLink();
+
+  // Stop the Virtual Screen Reader.
+  await virtual.stop();
+});
+```
 
 **Returns:** [Promise]&#60;[void]&#62;
 
@@ -507,6 +626,69 @@ test("example test", async () => {
 
 **Returns:** [Promise]&#60;[void]&#62;
 
+## virtual.previousHeading() {#virtual-previous-heading}
+
+Move the Virtual cursor to the previous heading.
+
+```ts
+import { virtual } from "@guidepup/virtual-screen-reader";
+
+test("example test", async () => {
+  // Start the Virtual Screen Reader.
+  await virtual.start({ container: document.body });
+
+  // Move to the previous heading.
+  await virtual.previousHeading();
+
+  // Stop the Virtual Screen Reader.
+  await virtual.stop();
+});
+```
+
+**Returns:** [Promise]&#60;[void]&#62;
+
+## virtual.previousLandmark() {#virtual-previous-landmark}
+
+Move the Virtual cursor to the previous landmark.
+
+```ts
+import { virtual } from "@guidepup/virtual-screen-reader";
+
+test("example test", async () => {
+  // Start the Virtual Screen Reader.
+  await virtual.start({ container: document.body });
+
+  // Move to the previous landmark.
+  await virtual.previousLandmark();
+
+  // Stop the Virtual Screen Reader.
+  await virtual.stop();
+});
+```
+
+**Returns:** [Promise]&#60;[void]&#62;
+
+## virtual.previousLink() {#virtual-previous-link}
+
+Move the Virtual cursor to the previous link.
+
+```ts
+import { virtual } from "@guidepup/virtual-screen-reader";
+
+test("example test", async () => {
+  // Start the Virtual Screen Reader.
+  await virtual.start({ container: document.body });
+
+  // Move to the previous link.
+  await virtual.previousLink();
+
+  // Stop the Virtual Screen Reader.
+  await virtual.stop();
+});
+```
+
+**Returns:** [Promise]&#60;[void]&#62;
+
 ## virtual.spokenPhraseLog() {#virtual-spoken-phrase-log}
 
 Get the log of all spoken phrases for this Virtual Screen Reader instance.
@@ -539,7 +721,7 @@ test("example test", async () => {
 
 Turn the Virtual Screen Reader on.
 
-This must be called before any other Virtual Screen Reader command can be issued.
+This must be called before any non-snapshot Virtual command can be issued.
 
 ```ts
 import { virtual } from "@guidepup/virtual-screen-reader";
@@ -639,10 +821,10 @@ test("example test", async () => {
 
 **Returns:** [Promise]&#60;[void]&#62;
 
+[ariasnapshotoptions]: ./class-virtual-aria-snapshot-options.md "AriaSnapshotOptions"
 [clickoptions]: ./class-click-options "ClickOptions"
-[commandoptions]: ./class-command-options "CommandOptions"
 [iscreenreader]: ./class-iscreenreader "IScreenReader"
-[startoptions]: ./class-virtual-start-options.md "VirtualStartOptions"
+[virtualstartoptions]: ./class-virtual-start-options.md "VirtualStartOptions"
 [virtualcommands]: ./class-virtual-commands "VirtualCommands"
 [virtual]: ./class-virtual "virtual"
 [array]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array "Array"
